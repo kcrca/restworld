@@ -262,19 +262,11 @@ def room():
     blocks('dried_kelp', ('Dried Kelp Block',))
 
     blocks('end', ('End Stone', 'End Stone|Bricks'))
-    blocks('frosted_ice', ([Block('frosted_ice', {'age': i}, name=f'Frosted Ice|Age: {i}') for i in range(0, 4)] + [
-               Block('water', name='Water|')],
-                           [Block('brittle_ice', {'age': i}, name=f'Brittle Ice|Age: {i}') for i in range(0, 4)] + [
-                Block('air', name='Air|')]
-                           ), expandable=False, dx=-3)
+    blocks('frosted_ice', ([Block('frosted_ice', {'age': i}, name=f'Frosted Ice|Age: {i}') for i in range(0, 4)],
+                           [Block('brittle_ice', {'age': i}, name=f'Brittle Ice|Age: {i}') for i in range(0, 4)]),
+           expandable=False, dx=-3)
     room.function('frosted_ice_enter').add(setblock(r(1, 0, 0), 'redstone_block'))
     room.function('frosted_ice_exit').add(setblock(r(1, 0, 0), 'air'))
-    room.function('frosted_ice_init', exists_ok=True).add(
-        setblock(r(0, 3, +1), 'structure_void'),
-        setblock(r(0, 3, -1), 'structure_void'),
-        setblock(r(+1, 3, 0), 'structure_void'),
-        setblock(r(-1, 3, 0), 'structure_void'),
-    )
     blocks('gilded_blackstone', ('Gilded Blackstone',))
     blocks('glass', ('Glass', 'Tinted Glass'))
     blocks('hay', ('Hay Block',))
@@ -343,7 +335,8 @@ def room():
     room.function('straw_bed_init').add(
         setblock(r(0, 3, 0), ('straw_bed', {'part': 'foot', 'facing': SOUTH})),
         setblock(r(0, 3, 1), ('straw_bed', {'part': 'head', 'facing': SOUTH})),
-        WallSign((None, 'Straw Bed')).place(r(0, 2, -1), NORTH)
+        WallSign((None, 'Straw Bed')).place(r(0, 2, -1), NORTH),
+        room.particle('straw_bed', 'straw_bed', r(0, 3.2, 0)),
     )
 
     copper_blocks = tuple(map(as_block, (
@@ -1286,7 +1279,7 @@ def color_functions(room):
     ghast_boat = Entity('oak_boat', {'Rotation': ghast_rot}).tag('ghast_boat')
     ghast_boat_on = room.function('ghast_boat_on', home=False).add(
         function(ghast_boat_off),
-        execute().at(n().tag('colorings_ghast')).run(summon(ghast_boat, r(0, -2, 0), {'Rotation': [45, 0]})),
+        execute().at(n().tag('colorings_ghast')).run(summon(ghast_boat, r(0, -2.3, 0), {'Rotation': [45, 0]})),
         data().modify(n().tag('ghast_boat'), 'leash.UUID').set().from_(n().tag('colorings_ghast'), 'UUID'))
 
     store_start = (coloring_coords[0][0], ERASE_HEIGHT + coloring_coords[0][1].value - coloring_coords[1][1].value + 1,
