@@ -7,8 +7,7 @@ from titlecase import titlecase
 from pynecraft.base import EAST, EQ, MATCHES, Nbt, NE, NORTH, r, SOUTH, to_id, to_name, WEST
 from pynecraft.commands import as_facing, Block, clone, COLORS, data, e, Entity, execute, fillbiome, FORCE, function, \
     item, kill, LONG, MOD, n, p, player, REPLACE, RESULT, return_, ride, s, say, schedule, Score, scoreboard, \
-    setblock, \
-    SUCCESS, summon, tag, tp
+    setblock, summon, tag, tp
 from pynecraft.info import as_disc, axolotls, cats, climates, colors, default_skins, DISC_GROUP, discs, DUMMY, horses, \
     mannequin_poses, sulfur_cube_archetypes, tags, tropical_fish, weathering_id, weathering_name, weathering_property, \
     weatherings, wolves
@@ -894,15 +893,15 @@ def aquatic(room):
 
     room.function('nautilus_mob_enter').add(execute().as_(e().tag('saddleable_nautilus')).run(
         data().modify(s(), 'Owner').set().from_(p(), 'UUID')))
-    nr_on = room.function('nautilus_riders_on', home=False).add(
+    room.function('nautilus_riders_on', home=False).add(
         room.riders_on(n().tag('zombie_nautilus'), tags='nautilus_rider',
                        rider=Entity('Drowned', {'equipment': {'mainhand': Item.nbt_for('trident')}})),
         room.riders_on(n().tag('nautilus', 'adult'), tags='nautilus_rider'),
     )
-    nr_off = room.function('nautilus_riders_off', home=False).add(room.riders_off('nautilus_rider'))
-    ns_on = room.function('nautilus_saddles_on', home=False).add(
+    room.function('nautilus_riders_off', home=False).add(room.riders_off('nautilus_rider'))
+    room.function('nautilus_saddles_on', home=False).add(
         execute().as_(e().tag('saddleable_nautilus')).run(item().replace(s(), 'saddle').with_('saddle')))
-    ns_off = room.function('nautilus_saddles_off', home=False).add(
+    room.function('nautilus_saddles_off', home=False).add(
         execute().as_(e().tag('saddleable_nautilus')).run(
             item().replace(s(), 'saddle').with_('air')))
     nautilus_placer = room.mob_placer(r(0, 3, -0.5), SOUTH, delta=2, kid_delta=2.2, tags='saddleable_nautilus')
@@ -911,22 +910,11 @@ def aquatic(room):
         name = 'Coral Zombie Nautilus' if step.elem == 'warm' else 'Zombie Nautilus'
         yield data().merge(n().tag('zombie_nautilus'), {'CustomName': name, 'variant': step.elem}),
 
-    nautilus_riders_score = room.score('nautilus_riders')
-    nautilus_saddles_score = room.score('nautilus_saddles')
     room.function('nautilus_mob_init').add(
         nautilus_placer.summon('nautilus'),
         nautilus_placer.summon('zombie_nautilus', kids=False),
-        WallSign((None, 'Nautilus Saddle', 'On / Off'), (
-            execute().store(SUCCESS).score(nautilus_saddles_score).run(
-                tag(e().tag('nautilus').nbt({'equipment': {'saddle': {'id': 'minecraft:saddle'}}})).list()),
-            execute().if_().score(nautilus_saddles_score, MATCHES, 0).run(function(ns_on)),
-            execute().unless().score(nautilus_saddles_score, MATCHES, 0).run(function(ns_off))
-        )).glowing(True).place(r(-1, 2, 1), NORTH, True),
-        WallSign((None, 'Riders', 'On / Off'), (
-            execute().store(SUCCESS).score(nautilus_riders_score).run(tag(e().tag('nautilus_rider')).list()),
-            execute().if_().score(nautilus_riders_score, MATCHES, 0).run(function(nr_on)),
-            execute().unless().score(nautilus_riders_score, MATCHES, 0).run(function(nr_off))
-        )).glowing(True).place(r(-2, 2, 1), NORTH, True),
+        room.label(r(-2, 2, 4), 'Nautilus Riders', SOUTH),
+        room.label(r(0, 2, 4), 'Nautilus Saddles', SOUTH),
     )
     room.loop('nautilus_mob', main_clock).loop(nautilus_loop, ('temperate', 'warm'))
 
