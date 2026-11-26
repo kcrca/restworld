@@ -1,6 +1,7 @@
 from pynecraft.base import MATCHES, Nbt, NORTH, r
-from pynecraft.commands import CREATIVE, data, e, effect, Entity, execute, function, gamemode, item, LEVELS, p, POINTS, \
-    SUCCESS, SURVIVAL, xp
+from pynecraft.commands import a, CREATIVE, data, e, effect, Entity, execute, function, gamemode, item, LEVELS, p, \
+    POINTS, \
+    s, say, SUCCESS, SURVIVAL, xp
 from pynecraft.info import ABSORPTION, POISON, REGENERATION, WITHER
 from pynecraft.simpler import WallSign
 from restworld.rooms import kill_em, Room
@@ -15,7 +16,9 @@ def room():
         WallSign(('The HUD', '(your armor will', 'be restored when', 'you leave)')).place(r(0, 2, -1), NORTH),
         room.label(r(-1, 2, 4), 'Wither', NORTH, bump=0.1)
     )
-    room.function('hud_room_enter').add(gamemode(SURVIVAL, p()))
+    room.function('hud_room_enter').add(execute().as_(a()).at(s()).run(
+        say('Setting to survival mode'),
+        gamemode(SURVIVAL, s().y(100).dy(10))))
     room.function('hud_room_exit').add(gamemode(CREATIVE, p()))
 
     def armor_loop(step):
