@@ -267,6 +267,12 @@ def room():
            expandable=False, dx=-3)
     room.function('frosted_ice_enter').add(setblock(r(1, 0, 0), 'redstone_block'))
     room.function('frosted_ice_exit').add(setblock(r(1, 0, 0), 'air'))
+    room.function('frosted_ice_init', exists_ok=True).add(
+        setblock(r(0, 3, +1), 'structure_void'),
+        setblock(r(0, 3, -1), 'structure_void'),
+        setblock(r(+1, 3, 0), 'structure_void'),
+        setblock(r(-1, 3, 0), 'structure_void'),
+    )
     blocks('gilded_blackstone', ('Gilded Blackstone',))
     blocks('glass', ('Glass', 'Tinted Glass'))
     blocks('hay', ('Hay Block',))
