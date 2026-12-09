@@ -8,7 +8,7 @@ Which leaves a test world with a choice between completeness, compactness, and b
 Blocks and mobs that are similar take up a small space, and within that space, the variations are looped.
 For example, all the ores take up one block, which changes from coal ore to iron ore to gold ore and so on.
 Each is shown for a couple seconds (you can adjust the timing).
-And you can stop the looping at any time to focus on a specific ore texture.
+And you can stop the looping at any time to focus on a specific texture.
 This means you have all blocks and mobs within a space that you can traverse.
 You can also compare how related blocks look.
 For example, if you want ores to look the same, you will notice errors much more easily when you can see the offending ore switched to from another one.
@@ -21,6 +21,7 @@ A lot more information is on (the RestWorld website)[https://claritypack.com/res
 The site also has some downloads for older Minecraft versions.
 
 If you use this to create a pack or evaluate one, I'd love to know about it, please add a comment below!
+And I'd love a mention in your credits, if you're willing.
 
 Obviously this takes a lot of commands and functions, but I won't bore you with the details (unless you ask).
 
