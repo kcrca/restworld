@@ -9,7 +9,7 @@ file: ../site/RestWorld_{{version}}.zip
 summary: Compact and complete resource pack test world
 
 # Current version. Used by publish if --version is not passed on the CLI.
-minecraft: "26.3"
+minecraft: "26.4"
 version: "{{minecraft}}"
 
 # Neutral metadata — expanded to site-specific fields automatically.

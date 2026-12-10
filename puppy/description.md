@@ -1,4 +1,4 @@
-**Latest Updates: Now serving: Version {{version}}!**
+**Latest Updates: With Cruncy {{version}} Deliciousity!**
 
 As Minecraft has evolved, the number of blocks has become larger and larger.
 There used to be a few downloadable test worlds for looking at a pack, but over time these are much more unwieldy.
